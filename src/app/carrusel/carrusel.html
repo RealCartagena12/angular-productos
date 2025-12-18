@@ -1,0 +1,17 @@
+<app-formulario 
+(crearProducto)="agregarProducto($event)">
+</app-formulario>
+
+
+<h2>Lista de Productos</h2>
+<h3>Total de Likes: {{totaldeLikes()}}</h3>
+
+@for(product of productos; track product.id){
+  <app-card 
+  [product]="product"
+  (deleteProduct)="handleDeleteProduct($event)"
+  (onLike)="handleLike()"
+  ></app-card>
+}
+
+<app-emoji></app-emoji>
